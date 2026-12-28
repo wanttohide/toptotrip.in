@@ -1,57 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Focus and Work</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 20px;
-        }
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .focus, .work {
-            font-size: 24px;
-            margin: 20px 0;
-        }
-        .link a {
-            color: #007BFF;
-            text-decoration: none;
-            font-size: 20px;
-        }
-    </style>
-<!-- Favicon  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>আমার ভ্রমণ ব্লগ | Travel Vlog</title>
+  
+  <!-- Load Google Font for crisp Bengali rendering -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
-<link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <style>
+    body {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #222;
+      background-color: #fafafa;
+    }
 
-<!-- Favicon -->
-    
+    h1 {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Responsive 16:9 YouTube Container */
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      margin: 20px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .vlog-notes {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #eaeaea;
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="focus">
-            <strong>Currently</strong><br>
-            Focusing on Goa
-        </div>
-        <div class="work">
-            <strong>Working on</strong><br>
-            others as well
-        </div>
-        <div class="link">
-            <strong>Check out</strong><br>
-            <a href="https://goa.toptotrip.in/" target="_blank">https://goa.toptotrip.in/</a>
-        </div>
+
+  <article>
+    <h1>উত্তরবঙ্গ ভ্রমণ: লাভা ও ঝান্ডির পথে</h1>
+    <p>প্রকাশিত: ২৮ ডিসেম্বর, ২০২৬</p>
+
+    <!-- Replace YOUR_VIDEO_ID with your actual YouTube Video ID -->
+    <div class="video-container">
+      <iframe 
+        src="https://youtube.com" 
+        title="Travel Vlog Video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
     </div>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/BRJYZiBwaA0?si=xagW-9oKTppEuFZa" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+    <div class="vlog-notes">
+      <h2>ভ্রমণের সংক্ষিপ্ত বিবরণ</h2>
+      <p>
+        আজকের পর্বে আমরা যাচ্ছি কালিম্পং থেকে লাভা এবং ঝান্ডির উদ্দেশ্যে। 
+        পাহাড়ি আঁকাবাঁকা পথ আর কুয়াশাচ্ছন্ন প্রকৃতির মাঝে আমাদের এই যাত্রার সম্পূর্ণ অভিজ্ঞতা দেখুন ভিডিওতে।
+      </p>
+    </div>
+  </article>
+
 </body>
 </html>
