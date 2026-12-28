@@ -3,121 +3,890 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bengali Web Font Samples</title>
+  <title>TOPTOTRIP — অর্ণব দে (Arnab Dey) | Travel Vlog</title>
 
-  <!-- Load 4 reliable Bengali fonts from Google Fonts -->
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <!-- Google Fonts: Baloo Da 2 (Headings) + Noto Sans Bengali & Plus Jakarta Sans (Body/English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --warm-badge: #fef3c7;
+      --warm-text: #b45309;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 24px -6px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #f4f6f8;
-      color: #1e293b;
-      max-width: 850px;
-      margin: 40px auto;
-      padding: 0 20px;
-      font-family: 'Noto Sans Bengali', sans-serif;
+      font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.75;
+      overflow-x: hidden;
     }
 
-    .card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 24px 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e2e8f0;
+    /* Headings use Baloo Da 2 */
+    h1, h2, h3, .brand-title {
+      font-family: 'Baloo Da 2', 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.3;
     }
 
-    .badge {
+    /* Bilingual Visibility Rules */
+    body.lang-bn .en { display: none !important; }
+    body.lang-en .bn { display: none !important; }
+
+    /* Container scales cleanly from Mobile up to Smart TV */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 40px);
+    }
+
+    /* Sticky Glass Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #fff;
+      font-family: 'Baloo Da 2', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2.5vw, 26px);
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link:focus-visible {
+      color: var(--accent);
+    }
+
+    /* Reserved Slot for Upcoming Itinerary Page */
+    .nav-itinerary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .nav-itinerary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .soon-pill {
+      font-size: 11px;
+      background: var(--warm-badge);
+      color: var(--warm-text);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Prominent Language Switcher */
+    .lang-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+    }
+
+    /* Hero Section with TOPTOTRIP & Arnab Dey Spotlight */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 55%, #115e59 100%);
+      color: #ffffff;
+      padding: clamp(40px, 6vw, 76px) 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .hero-badge {
       display: inline-block;
-      font-family: system-ui, sans-serif;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5.5vw, 60px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero-presenter {
+      font-size: clamp(18px, 2.2vw, 22px);
+      color: #bae6fd;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-presenter strong {
+      color: #ffffff;
+      border-bottom: 2px solid #38bdf8;
+      padding-bottom: 2px;
+    }
+
+    .hero-desc {
+      font-size: clamp(16px, 1.5vw, 18px);
+      color: #e2e8f0;
+      max-width: 620px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    /* Placeholder Frame for Arnab Dey's Photo (Background-Blended Ready) */
+    .creator-slot {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px dashed rgba(186, 230, 253, 0.45);
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s ease;
+    }
+
+    .creator-slot:hover {
+      transform: translateY(-4px);
+    }
+
+    .avatar-circle {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #2dd4bf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: #0f172a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .creator-slot h3 {
+      color: #ffffff;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .creator-slot p {
+      font-size: 13px;
+      color: #bae6fd;
+    }
+
+    /* Location Jump Bar */
+    .region-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 24px 0 8px;
+      overflow-x: auto;
+    }
+
+    .region-chip {
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .region-chip:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Major Location Section */
+    .location-section {
+      padding: 32px 0;
+    }
+
+    .region-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3vw, 30px);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
+    }
+
+    .region-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .region-header h2 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      margin-bottom: 10px;
+    }
+
+    .region-intro {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 16px;
+      max-width: 850px;
+    }
+
+    /* Helpful Travel Info Pills inside Region Intro */
+    .travel-tips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tip-pill {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Sub-Location Block */
+    .sub-location {
+      margin-bottom: 34px;
+    }
+
+    .sub-location-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(20px, 2.4vw, 25px);
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .sub-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* Responsive Video Cards Grid (1 col mobile, 2 col tablet, 3-4 col desktop/TV) */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .video-card:hover, .video-card:focus-visible {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: #7dd3fc;
+      outline: none;
+    }
+
+    .thumb-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    /* Visual Placeholder Thumbnail (Replace with real YouTube thumbnail img later) */
+    .thumb-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      color: #fff;
+      transition: transform 0.4s ease;
+    }
+
+    .video-card:hover .thumb-art {
+      transform: scale(1.04);
+    }
+
+    .bg-lava { background: linear-gradient(135deg, #065f46, #0f766e, #1e293b); }
+    .bg-jhandi { background: linear-gradient(135deg, #1d4ed8, #0369a1, #0f172a); }
+    .bg-gumba { background: linear-gradient(135deg, #7c2d12, #b45309, #1e293b); }
+    .bg-taba { background: linear-gradient(135deg, #0f766e, #0284c7, #1e293b); }
+
+    .play-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .video-card:hover .play-circle {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: #dc2626;
+    }
+
+    .yt-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
       font-size: 12px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
-      margin-bottom: 12px;
     }
 
-    h2 {
-      margin: 0 0 10px 0;
-      font-size: 26px;
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-body h4 {
+      font-family: 'Baloo Da 2', 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
       line-height: 1.4;
+      margin-bottom: 8px;
+      color: var(--text-main);
     }
 
-    p {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.75; /* Prevents tall Bengali vowel marks from colliding */
-      color: #334155;
+    .card-body p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
     }
 
-    /* Sample 1: Hind Siliguri */
-    .sample-hind h2, .sample-hind p {
-      font-family: 'Hind Siliguri', sans-serif;
+    .watch-cta {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    /* Sample 2: Baloo Da 2 (Headings) + Noto Sans Bengali (Body) */
-    .sample-baloo h2 {
-      font-family: 'Baloo Da 2', cursive;
-      font-size: 28px;
-    }
-    .sample-baloo p {
-      font-family: 'Noto Sans Bengali', sans-serif;
-    }
-
-    /* Sample 3: Tiro Bangla */
-    .sample-tiro h2, .sample-tiro p {
-      font-family: 'Tiro Bangla', serif;
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 36px 0;
+      margin-top: 40px;
+      text-align: center;
+      font-size: 15px;
     }
 
-    /* Sample 4: Noto Sans Bengali */
-    .sample-noto h2, .sample-noto p {
-      font-family: 'Noto Sans Bengali', sans-serif;
+    footer strong {
+      color: #ffffff;
+    }
+
+    /* Lightweight Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Adjustments for Mobile & TV */
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .creator-slot {
+        max-width: 340px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      body { font-size: 19px; }
+      .container { max-width: 1540px; }
     }
   </style>
 </head>
-<body>
+<body class="lang-bn">
 
-  <!-- Sample 1 -->
-  <div class="card sample-hind">
-    <span class="badge">1. Hind Siliguri — Modern Travel Blog</span>
-    <h2>উত্তরবঙ্গ ভ্রমণ: কুয়াশাচ্ছন্ন পাহাড় ও ঝান্ডির পথে</h2>
-    <p>
-      ভোরের প্রথম আলোয় কাঞ্চনজঙ্ঘার অপূর্ব দৃশ্য এবং আঁকাবাঁকা পাহাড়ি রাস্তার রোমাঞ্চকর অভিজ্ঞতা নিয়ে আমাদের আজকের বিশেষ ভ্লগ।
-    </p>
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-logo">TOPTOTRIP</span>
+        <span class="brand-sub">
+          <span class="bn">অর্ণব দে • ট্রাভেল ভ্লগ</span>
+          <span class="en">Arnab Dey • Travel Vlog</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#north-bengal" class="nav-link">
+          <span class="bn">ভ্রমণ ভিডিও</span>
+          <span class="en">Locations</span>
+        </a>
+
+        <!-- Reserved Space for Future Itinerary Page -->
+        <a href="#itinerary-coming-soon" class="nav-itinerary" title="Itinerary page will be added here">
+          <span class="bn">ভ্রমণসূচী (Itinerary)</span>
+          <span class="en">Itinerary</span>
+          <span class="soon-pill">Soon</span>
+        </a>
+
+        <!-- Prominent Language Switcher -->
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" id="btn-bn" class="lang-btn active" onclick="setLang('bn')">বাংলা</button>
+          <button type="button" id="btn-en" class="lang-btn" onclick="setLang('en')">English</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">
+          <span class="bn">অফিশিয়াল ট্রাভেল ভ্লগ পোর্টাল</span>
+          <span class="en">Official Travel Vlog Portal</span>
+        </span>
+        <h1>TOPTOTRIP</h1>
+        <p class="hero-presenter">
+          <span class="bn">উপস্থাপনায়: <strong>অর্ণব দে (Arnab Dey)</strong></span>
+          <span class="en">Presented by <strong>Arnab Dey</strong></span>
+        </p>
+        <p class="hero-desc">
+          <span class="bn">পাহাড়, নদী আর অফবিট গ্রামের গল্প—প্রতিটি গন্তব্যের যাতায়াত তথ্য ও বাস্তব ভ্রমণ অভিজ্ঞতা নিয়ে সাজানো আমাদের ভিডিও সংকলন।</span>
+          <span class="en">Stories from hills, rivers, and offbeat villages—explore curated travel videos organized by destination with practical route insights.</span>
+        </p>
+        <div class="hero-actions">
+          <a href="#north-bengal" class="btn-primary">
+            <span class="bn">লোকেশন অনুযায়ী ভিডিও দেখুন ↓</span>
+            <span class="en">Explore Videos by Location ↓</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Reserved Photo Frame for Arnab Dey -->
+      <div class="creator-slot">
+        <div class="avatar-circle">AD</div>
+        <h3>
+          <span class="bn">অর্ণব দে</span>
+          <span class="en">Arnab Dey</span>
+        </h3>
+        <p>
+          <span class="bn">[আপনার ছবি এখানে যুক্ত হবে — ব্যাকগ্রাউন্ড ব্লেন্ডিং সহ]</span>
+          <span class="en">[Your portrait photo will blend cleanly here]</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Region Jump Bar -->
+  <div class="container">
+    <div class="region-bar">
+      <a href="#north-bengal" class="region-chip">
+        <span class="bn">📍 উত্তরবঙ্গ ও কালিম্পং পাহাড়</span>
+        <span class="en">📍 North Bengal & Kalimpong Hills</span>
+      </a>
+      <a href="#mirik-tabakoshi" class="region-chip">
+        <span class="bn">📍 মিরিক ও তাবাকোশি উপত্যকা</span>
+        <span class="en">📍 Mirik & Tabakoshi Valley</span>
+      </a>
+    </div>
   </div>
 
-  <!-- Sample 2 -->
-  <div class="card sample-baloo">
-    <span class="badge">2. Baloo Da 2 + Noto Sans — YouTube Vlog Vibe</span>
-    <h2>চলুন ঘুরে আসি লাভা ও গুম্বাদারা!</h2>
-    <p>
-      বন্ধুরা, আজ আমরা রওনা দিয়েছি কালিম্পং থেকে লাভার উদ্দেশ্যে। পাইন বনের নিস্তব্ধতা আর ঠান্ডা হাওয়ায় পুরো যাত্রাটাই ছিল অসাধারণ।
-    </p>
-  </div>
+  <!-- MAIN REGION 1: NORTH BENGAL & KALIMPONG HILLS -->
+  <section id="north-bengal" class="location-section container reveal">
+    <div class="region-header">
+      <span class="region-tag">
+        <span class="bn">প্রধান গন্তব্য ০১</span>
+        <span class="en">Destination Region 01</span>
+      </span>
+      <h2>
+        <span class="bn">উত্তরবঙ্গ: কালিম্পং, লাভা ও অফবিট পাহাড়</span>
+        <span class="en">North Bengal: Kalimpong, Lava & Offbeat Hills</span>
+      </h2>
+      <p class="region-intro">
+        <span class="bn">নিউ জলপাইগুড়ি (NJP) বা শিলিগুড়ি থেকে সেবক করোনেশন ব্রিজ পেরিয়ে কালিম্পং জেলার শান্ত পাহাড়ি গ্রামগুলোর ভ্রমণ গাইড।</span>
+        <span class="en">A serene hill circuit across Kalimpong district via Sevoke Coronation Bridge from NJP or Siliguri, ideal for offbeat nature stays.</span>
+      </p>
+      <div class="travel-tips">
+        <span class="tip-pill">
+          <span class="bn">🚉 নিকটতম স্টেশন: NJP (৭০–৮৫ কিমি)</span>
+          <span class="en">🚉 Nearest Rail: NJP (70–85 km)</span>
+        </span>
+        <span class="tip-pill">
+          <span class="bn">🌤️ সেরা সময়: অক্টোবর – এপ্রিল</span>
+          <span class="en">🌤️ Best Season: Oct – Apr</span>
+        </span>
+        <span class="tip-pill">
+          <span class="bn">🚗 যাতায়াত: রিজার্ভ গাড়ি বা শেয়ার জিপ</span>
+          <span class="en">🚗 Transit: Reserved Cab / Shared Jeep</span>
+        </span>
+      </div>
+    </div>
 
-  <!-- Sample 3 -->
-  <div class="card sample-tiro">
-    <span class="badge">3. Tiro Bangla — Storytelling &amp; Travelogue</span>
-    <h2>মেঘে ঢাকা নির্জন গ্রাম: এক ভ্রমণকাহিনী</h2>
-    <p>
-      শহরের কোলাহল ছেড়ে কিছুদিনের জন্য হারিয়ে যাওয়া প্রকৃতির কোলে। স্থানীয় মানুষদের আতিথেয়তা আর পাহাড়ি খাবারের স্বাদ আজও মনে গেঁথে আছে।
-    </p>
-  </div>
+    <!-- Sub-Location 1A: Lava & Jhandi -->
+    <div class="sub-location">
+      <h3 class="sub-location-title">
+        <span class="sub-dot"></span>
+        <span class="bn">সাব-লোকেশন: লাভা ও ঝান্ডি (Lava & Jhandi)</span>
+        <span class="en">Sub-Location: Lava & Jhandi</span>
+      </h3>
 
-  <!-- Sample 4 -->
-  <div class="card sample-noto">
-    <span class="badge">4. Noto Sans Bengali — Ultra-Clean UI &amp; Captions</span>
-    <h2>ভ্রমণ নির্দেশিকা ও যাতায়াতের সম্পূর্ণ তথ্য</h2>
-    <p>
-      নিউ জলপাইগুড়ি স্টেশন থেকে সেবক হয়ে কালিম্পং পৌঁছাতে সময় লাগে প্রায় আড়াই থেকে তিন ঘণ্টা। রাস্তার অবস্থা ও আবহাওয়ার আপডেট দেখে নিন।
-    </p>
-  </div>
+      <div class="video-grid">
+        <!-- Video Card 1 -->
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="video-card">
+          <div class="thumb-box">
+            <div class="thumb-art bg-lava"></div>
+            <div class="play-circle">▶</div>
+            <span class="yt-badge">YouTube • 14:20</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h4>
+                <span class="bn">কুয়াশাচ্ছন্ন লাভা ও পাইন বনের পথ</span>
+                <span class="en">Misty Lava & Pine Forest Trails</span>
+              </h4>
+              <p>
+                <span class="bn">কালিম্পং থেকে লাভা যাওয়ার রাস্তা, আবহাওয়া ও থাকার সম্পূর্ণ অভিজ্ঞতা।</span>
+                <span class="en">Route details, weather updates, and stay experience from Kalimpong to Lava.</span>
+              </p>
+            </div>
+            <span class="watch-cta">
+              <span class="bn">ইউটিউবে ভিডিওটি দেখুন ↗</span>
+              <span class="en">Watch on YouTube ↗</span>
+            </span>
+          </div>
+        </a>
 
+        <!-- Video Card 2 -->
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="video-card">
+          <div class="thumb-box">
+            <div class="thumb-art bg-jhandi"></div>
+            <div class="play-circle">▶</div>
+            <span class="yt-badge">YouTube • 11:45</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h4>
+                <span class="bn">ঝান্ডি ভিউপয়েন্ট থেকে সূর্যোদয় ও কাঞ্চনজঙ্ঘা</span>
+                <span class="en">Sunrise & Kanchenjunga from Jhandi</span>
+              </h4>
+              <p>
+                <span class="bn">ভোরের আলোয় ঝান্ডি ইকো হাট ও পাহাড়ি দৃশ্যের সরাসরি ঝলক।</span>
+                <span class="en">Early morning panoramic views from Jhandi Eco Huts and local sightseeing.</span>
+              </p>
+            </div>
+            <span class="watch-cta">
+              <span class="bn">ইউটিউবে ভিডিওটি দেখুন ↗</span>
+              <span class="en">Watch on YouTube ↗</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sub-Location 1B: Gumbadara -->
+    <div class="sub-location">
+      <h3 class="sub-location-title">
+        <span class="sub-dot"></span>
+        <span class="bn">সাব-লোকেশন: গুম্বাদারা (Gumbadara)</span>
+        <span class="en">Sub-Location: Gumbadara</span>
+      </h3>
+
+      <div class="video-grid">
+        <!-- Video Card 3 -->
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="video-card">
+          <div class="thumb-box">
+            <div class="thumb-art bg-gumba"></div>
+            <div class="play-circle">▶</div>
+            <span class="yt-badge">YouTube • 16:10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h4>
+                <span class="bn">গুম্বাদারা অফবিট গ্রাম ও হোমস্টে রিভিউ</span>
+                <span class="en">Gumbadara Offbeat Village & Homestay</span>
+              </h4>
+              <p>
+                <span class="bn">লাভার কাছে নির্জন গুম্বাদারা গ্রামে পৌঁছানোর রুট ও হোমস্টের খরচ।</span>
+                <span class="en">How to reach quiet Gumbadara near Lava, homestay tariff, and food details.</span>
+              </p>
+            </div>
+            <span class="watch-cta">
+              <span class="bn">ইউটিউবে ভিডিওটি দেখুন ↗</span>
+              <span class="en">Watch on YouTube ↗</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN REGION 2: MIRIK & TABAKOSHI -->
+  <section id="mirik-tabakoshi" class="location-section container reveal">
+    <div class="region-header">
+      <span class="region-tag">
+        <span class="bn">প্রধান গন্তব্য ০২</span>
+        <span class="en">Destination Region 02</span>
+      </span>
+      <h2>
+        <span class="bn">মিরিক ও তাবাকোশি নদী উপত্যকা</span>
+        <span class="en">Mirik & Tabakoshi River Valley</span>
+      </h2>
+      <p class="region-intro">
+        <span class="bn">চা বাগানের সবুজ গালিচা আর রাংভাং নদীর কলকল ধ্বনির মাঝে শান্ত ছুটি কাটানোর সেরা ঠিকানা।</span>
+        <span class="en">Lush tea estates and riverside homestays along the Rangbhang River near Mirik, perfect for a relaxing getaway.</span>
+      </p>
+      <div class="travel-tips">
+        <span class="tip-pill">
+          <span class="bn">✈️ নিকটতম বিমানবন্দর: বাগডোগরা (৫৫ কিমি)</span>
+          <span class="en">✈️ Nearest Airport: Bagdogra (55 km)</span>
+        </span>
+        <span class="tip-pill">
+          <span class="bn">🌊 মূল আকর্ষণ: রিভারসাইড হোমস্টে ও চা বাগান</span>
+          <span class="en">🌊 Highlight: Riverside Stays & Tea Estates</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="sub-location">
+      <h3 class="sub-location-title">
+        <span class="sub-dot"></span>
+        <span class="bn">সাব-লোকেশন: তাবাকোশি (Tabakoshi)</span>
+        <span class="en">Sub-Location: Tabakoshi</span>
+      </h3>
+
+      <div class="video-grid">
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="video-card">
+          <div class="thumb-box">
+            <div class="thumb-art bg-taba"></div>
+            <div class="play-circle">▶</div>
+            <span class="yt-badge">YouTube • 13:05</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h4>
+                <span class="bn">তাবাকোশি নদীর ধারে একদিন: সম্পূর্ণ ভ্রমণ গাইড</span>
+                <span class="en">A Day by the River in Tabakoshi</span>
+              </h4>
+              <p>
+                <span class="bn">মিরিক হয়ে তাবাকোশি ভ্রমণের রুট, দর্শনীয় স্থান ও থাকা-খাওয়ার তথ্য।</span>
+                <span class="en">Complete route via Mirik, riverside walks, and stay recommendations.</span>
+              </p>
+            </div>
+            <span class="watch-cta">
+              <span class="bn">ইউটিউবে ভিডিওটি দেখুন ↗</span>
+              <span class="en">Watch on YouTube ↗</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        <strong>TOPTOTRIP</strong> —
+        <span class="bn">অর্ণব দে (Arnab Dey) কর্তৃক উপস্থাপিত ভ্রমণ ভ্লগ</span>
+        <span class="en">Travel Vlogs & Guides by Arnab Dey</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-bn').classList.toggle('active', lang === 'bn');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+
+    // Smooth, lightweight intersection observer for reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
