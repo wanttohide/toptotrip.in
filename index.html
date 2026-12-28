@@ -3,81 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>আমার ভ্রমণ ব্লগ | Travel Vlog</title>
-  
-  <!-- Load Google Font for crisp Bengali rendering -->
+  <title>Bengali Web Font Samples</title>
+
+  <!-- Load 4 reliable Bengali fonts from Google Fonts -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
 
   <style>
     body {
-      font-family: 'Noto Sans Bengali', sans-serif;
-      line-height: 1.7;
-      max-width: 800px;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      max-width: 850px;
       margin: 40px auto;
       padding: 0 20px;
-      color: #222;
-      background-color: #fafafa;
+      font-family: 'Noto Sans Bengali', sans-serif;
     }
 
-    h1 {
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    /* Responsive 16:9 YouTube Container */
-    .video-container {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
+    .card {
+      background: #ffffff;
       border-radius: 12px;
-      margin: 20px 0;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
     }
 
-    .video-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+    .badge {
+      display: inline-block;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
     }
 
-    .vlog-notes {
-      background: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      border: 1px solid #eaeaea;
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 26px;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.75; /* Prevents tall Bengali vowel marks from colliding */
+      color: #334155;
+    }
+
+    /* Sample 1: Hind Siliguri */
+    .sample-hind h2, .sample-hind p {
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    /* Sample 2: Baloo Da 2 (Headings) + Noto Sans Bengali (Body) */
+    .sample-baloo h2 {
+      font-family: 'Baloo Da 2', cursive;
+      font-size: 28px;
+    }
+    .sample-baloo p {
+      font-family: 'Noto Sans Bengali', sans-serif;
+    }
+
+    /* Sample 3: Tiro Bangla */
+    .sample-tiro h2, .sample-tiro p {
+      font-family: 'Tiro Bangla', serif;
+    }
+
+    /* Sample 4: Noto Sans Bengali */
+    .sample-noto h2, .sample-noto p {
+      font-family: 'Noto Sans Bengali', sans-serif;
     }
   </style>
 </head>
 <body>
 
-  <article>
-    <h1>উত্তরবঙ্গ ভ্রমণ: লাভা ও ঝান্ডির পথে</h1>
-    <p>প্রকাশিত: ২৮ ডিসেম্বর, ২০২৬</p>
+  <!-- Sample 1 -->
+  <div class="card sample-hind">
+    <span class="badge">1. Hind Siliguri — Modern Travel Blog</span>
+    <h2>উত্তরবঙ্গ ভ্রমণ: কুয়াশাচ্ছন্ন পাহাড় ও ঝান্ডির পথে</h2>
+    <p>
+      ভোরের প্রথম আলোয় কাঞ্চনজঙ্ঘার অপূর্ব দৃশ্য এবং আঁকাবাঁকা পাহাড়ি রাস্তার রোমাঞ্চকর অভিজ্ঞতা নিয়ে আমাদের আজকের বিশেষ ভ্লগ।
+    </p>
+  </div>
 
-    <!-- Replace YOUR_VIDEO_ID with your actual YouTube Video ID -->
-    <div class="video-container">
-      <iframe 
-        src="https://youtube.com" 
-        title="Travel Vlog Video"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-      </iframe>
-    </div>
+  <!-- Sample 2 -->
+  <div class="card sample-baloo">
+    <span class="badge">2. Baloo Da 2 + Noto Sans — YouTube Vlog Vibe</span>
+    <h2>চলুন ঘুরে আসি লাভা ও গুম্বাদারা!</h2>
+    <p>
+      বন্ধুরা, আজ আমরা রওনা দিয়েছি কালিম্পং থেকে লাভার উদ্দেশ্যে। পাইন বনের নিস্তব্ধতা আর ঠান্ডা হাওয়ায় পুরো যাত্রাটাই ছিল অসাধারণ।
+    </p>
+  </div>
 
-    <div class="vlog-notes">
-      <h2>ভ্রমণের সংক্ষিপ্ত বিবরণ</h2>
-      <p>
-        আজকের পর্বে আমরা যাচ্ছি কালিম্পং থেকে লাভা এবং ঝান্ডির উদ্দেশ্যে। 
-        পাহাড়ি আঁকাবাঁকা পথ আর কুয়াশাচ্ছন্ন প্রকৃতির মাঝে আমাদের এই যাত্রার সম্পূর্ণ অভিজ্ঞতা দেখুন ভিডিওতে।
-      </p>
-    </div>
-  </article>
+  <!-- Sample 3 -->
+  <div class="card sample-tiro">
+    <span class="badge">3. Tiro Bangla — Storytelling &amp; Travelogue</span>
+    <h2>মেঘে ঢাকা নির্জন গ্রাম: এক ভ্রমণকাহিনী</h2>
+    <p>
+      শহরের কোলাহল ছেড়ে কিছুদিনের জন্য হারিয়ে যাওয়া প্রকৃতির কোলে। স্থানীয় মানুষদের আতিথেয়তা আর পাহাড়ি খাবারের স্বাদ আজও মনে গেঁথে আছে।
+    </p>
+  </div>
+
+  <!-- Sample 4 -->
+  <div class="card sample-noto">
+    <span class="badge">4. Noto Sans Bengali — Ultra-Clean UI &amp; Captions</span>
+    <h2>ভ্রমণ নির্দেশিকা ও যাতায়াতের সম্পূর্ণ তথ্য</h2>
+    <p>
+      নিউ জলপাইগুড়ি স্টেশন থেকে সেবক হয়ে কালিম্পং পৌঁছাতে সময় লাগে প্রায় আড়াই থেকে তিন ঘণ্টা। রাস্তার অবস্থা ও আবহাওয়ার আপডেট দেখে নিন।
+    </p>
+  </div>
 
 </body>
 </html>
